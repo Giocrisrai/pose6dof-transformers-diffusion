@@ -27,14 +27,16 @@ ANCHO, ALTO_PAGINA = 1100, 5200
 ALTO_VISTA = 566                      # misma proporción que el GIF (960 x 494)
 TAMANO_GIF = (960, 494)
 # desplazamiento vertical de cada vista, en píxeles de la captura
-VISTAS = (0, 450, 1000, 1560, 1980, 2490, 4130)
+VISTAS = (0, 430, 1065, 1690, 2110, 2600, 3590)
 MS_POR_VISTA = 1800
+PASOS_FUNDIDO, MS_FUNDIDO = 3, 80    # fundido entre vistas
 
 
 def capturar(destino: Path) -> None:
     subprocess.run(
         [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-         "--force-device-scale-factor=1", f"--window-size={ANCHO},{ALTO_PAGINA}",
+         "--force-device-scale-factor=1", "--force-prefers-reduced-motion",
+         "--blink-settings=preferredColorScheme=0", f"--window-size={ANCHO},{ALTO_PAGINA}",
          "--virtual-time-budget=4000", f"--screenshot={destino}", PAGINA.as_uri()],
         check=True, capture_output=True,
     )
@@ -52,12 +54,20 @@ def main() -> int:
         pagina.crop((0, y, ANCHO, y + ALTO_VISTA)).resize(TAMANO_GIF, Image.Resampling.LANCZOS)
         for y in VISTAS
     ]
-    paleta = [c.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-              for c in cuadros]
+    # cada vista se sostiene y se funde con la siguiente (la última, con la primera)
+    secuencia, duraciones = [], []
+    for actual, siguiente in zip(cuadros, [*cuadros[1:], cuadros[0]]):
+        secuencia.append(actual)
+        duraciones.append(MS_POR_VISTA)
+        for k in range(1, PASOS_FUNDIDO + 1):
+            secuencia.append(Image.blend(actual, siguiente, k / (PASOS_FUNDIDO + 1)))
+            duraciones.append(MS_FUNDIDO)
+    paleta = [c.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+              for c in secuencia]
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    paleta[0].save(SALIDA, save_all=True, append_images=paleta[1:], duration=MS_POR_VISTA,
+    paleta[0].save(SALIDA, save_all=True, append_images=paleta[1:], duration=duraciones,
                    loop=0, optimize=True)
-    print(f"{SALIDA.relative_to(REPO)}: {len(paleta)} vistas, {SALIDA.stat().st_size / 1024:.0f} KB")
+    print(f"{SALIDA.relative_to(REPO)}: {len(cuadros)} vistas, {SALIDA.stat().st_size / 1024:.0f} KB")
     return 0
 
 

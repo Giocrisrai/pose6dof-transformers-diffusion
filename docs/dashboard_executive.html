@@ -152,6 +152,20 @@
     h1 { font-size: 26px; }
     .kpi .k-val { font-size: 24px; }
   }
+
+  /* ---- movimiento: los datos se ven siempre; con JS y sin «reducir movimiento», cada gráfico se
+     dibuja una vez al entrar en vista ---- */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .mv .mv-tiempo { transform-box: fill-box; transform-origin: left center; animation: mv-x var(--ms, 700ms) linear backwards; }
+    .mv .mv-barra { transform-box: fill-box; transform-origin: left center; animation: mv-x 800ms cubic-bezier(.16,1,.3,1) backwards; }
+    .mv .mv-ci { transform-box: fill-box; transform-origin: center; animation: mv-x 700ms cubic-bezier(.16,1,.3,1) backwards; }
+    .mv .mv-linea { stroke-dasharray: 1; animation: mv-trazo 700ms cubic-bezier(.16,1,.3,1) 150ms backwards; }
+    .mv .mv-fin { animation: mv-aparece 200ms ease 550ms backwards; }
+    .mv-espera .mv-tiempo, .mv-espera .mv-barra, .mv-espera .mv-ci, .mv-espera .mv-linea, .mv-espera .mv-fin { visibility: hidden; }
+  }
+  @keyframes mv-x { from { transform: scaleX(0); } }
+  @keyframes mv-trazo { from { stroke-dashoffset: 1; } }
+  @keyframes mv-aparece { from { opacity: 0; } }
 </style>
 
 <header>
@@ -203,32 +217,29 @@
   <!-- H1 -->
   <section>
     <div class="s-head"><span class="s-num">H1</span><h2>Competitive pose accuracy</h2><span class="tag">accepted</span></div>
-    <p class="lead">Pose estimation matches the state of the art and beats the GDR-Net++ baseline on both datasets.
+    <p class="lead">FoundationPose, evaluated here on both datasets; its published Mean AR leads GDR-Net++ by 3.0 and 3.6 points.
       AUC ADD-S is reported with a 95% bootstrap confidence interval over the evaluated instances.</p>
     <div class="cols">
       <div class="card">
-        <h3>AUC ADD-S vs. baseline</h3>
-        <svg class="chart" viewBox="0 0 460 210" role="img" aria-label="AUC ADD-S compared with GDR-Net++">
-          <line x1="150" y1="20" x2="150" y2="170" stroke="var(--grid)"/>
-          <line x1="260" y1="20" x2="260" y2="170" stroke="var(--grid)"/>
-          <line x1="370" y1="20" x2="370" y2="170" stroke="var(--grid)"/>
-          <text x="150" y="188" text-anchor="middle" font-size="10">0.90</text>
-          <text x="260" y="188" text-anchor="middle" font-size="10">0.95</text>
-          <text x="370" y="188" text-anchor="middle" font-size="10">1.00</text>
-          <!-- YCB-V -->
-          <text x="8" y="48" font-size="11" class="bar-lab">YCB-V</text>
-          <rect x="40" y="38" width="286" height="16" rx="3" fill="var(--accent)"/>
-          <rect x="40" y="58" width="235" height="10" rx="3" fill="var(--line-strong)"/>
-          <text x="332" y="51" font-size="11" class="val-lab">0.908</text>
-          <text x="281" y="67" font-size="9.5">GDR++ 0.867</text>
-          <!-- T-LESS -->
-          <text x="8" y="112" font-size="11" class="bar-lab">T-LESS</text>
-          <rect x="40" y="102" width="393" height="16" rx="3" fill="var(--accent-deep)"/>
-          <rect x="40" y="122" width="323" height="10" rx="3" fill="var(--line-strong)"/>
-          <text x="405" y="115" font-size="11" class="val-lab" text-anchor="end" fill="#fff" style="fill:var(--surface)">0.957</text>
-          <text x="369" y="131" font-size="9.5">GDR++ 0.767 · AR</text>
+        <h3>AUC ADD-S, own evaluation (95% CI)</h3>
+        <svg class="chart" viewBox="0 0 460 120" role="img" aria-label="AUC ADD-S: 0.908 on YCB-V, 0.957 on T-LESS, with confidence intervals">
+          <line x1="70.0" y1="10" x2="70.0" y2="92" stroke="var(--grid)"/><text x="70.0" y="108" text-anchor="middle" font-size="10">0.85</text>
+          <line x1="190.0" y1="10" x2="190.0" y2="92" stroke="var(--grid)"/><text x="190.0" y="108" text-anchor="middle" font-size="10">0.90</text>
+          <line x1="310.0" y1="10" x2="310.0" y2="92" stroke="var(--grid)"/><text x="310.0" y="108" text-anchor="middle" font-size="10">0.95</text>
+          <line x1="430.0" y1="10" x2="430.0" y2="92" stroke="var(--grid)"/><text x="430.0" y="108" text-anchor="middle" font-size="10">1.00</text>
+          <text x="8" y="36" font-size="11" class="bar-lab">YCB-V</text><line class="mv-ci" x1="191.3" x2="227.7" y1="32" y2="32" stroke="var(--accent)" stroke-width="12" stroke-opacity=".4"/><circle cx="210.2" cy="32" r="4" fill="var(--accent)"/><text x="210.2" y="20" text-anchor="middle" font-size="11" class="val-lab">0.908</text>
+          <text x="8" y="74" font-size="11" class="bar-lab">T-LESS</text><line class="mv-ci" x1="320.4" x2="331.4" y1="70" y2="70" stroke="var(--accent)" stroke-width="12" stroke-opacity=".4"/><circle cx="327.0" cy="70" r="4" fill="var(--accent)"/><text x="327.0" y="58" text-anchor="middle" font-size="11" class="val-lab">0.957</text>
         </svg>
-        <p class="cap">Solid bar = FoundationPose (this work) · thin bar = GDR-Net++ (BOP 2022)</p>
+        <h3>Mean AR, published values</h3>
+        <svg class="chart" viewBox="0 0 460 120" role="img" aria-label="Published Mean AR: GDR-Net++ 0.867 and FoundationPose 0.897 on YCB-V; 0.767 and 0.803 on T-LESS">
+          <line x1="70.0" y1="10" x2="70.0" y2="92" stroke="var(--grid)"/><text x="70.0" y="108" text-anchor="middle" font-size="10">0.70</text>
+          <line x1="190.0" y1="10" x2="190.0" y2="92" stroke="var(--grid)"/><text x="190.0" y="108" text-anchor="middle" font-size="10">0.80</text>
+          <line x1="310.0" y1="10" x2="310.0" y2="92" stroke="var(--grid)"/><text x="310.0" y="108" text-anchor="middle" font-size="10">0.90</text>
+          <line x1="430.0" y1="10" x2="430.0" y2="92" stroke="var(--grid)"/><text x="430.0" y="108" text-anchor="middle" font-size="10">1.00</text>
+          <text x="8" y="36" font-size="11" class="bar-lab">YCB-V</text><line class="mv-linea" pathLength="1" x1="270.4" x2="306.4" y1="32" y2="32" stroke="var(--accent)" stroke-width="4"/><circle cx="270.4" cy="32" r="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><circle class="mv-fin" cx="306.4" cy="32" r="6" fill="var(--accent)"/><text x="261.4" y="36" text-anchor="end" font-size="10.5">0.867</text><text x="316.4" y="36" font-size="11" class="val-lab">0.897 · +3.0 pp</text>
+          <text x="8" y="74" font-size="11" class="bar-lab">T-LESS</text><line class="mv-linea" pathLength="1" x1="150.4" x2="193.6" y1="70" y2="70" stroke="var(--accent)" stroke-width="4"/><circle cx="150.4" cy="70" r="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><circle class="mv-fin" cx="193.6" cy="70" r="6" fill="var(--accent)"/><text x="141.4" y="74" text-anchor="end" font-size="10.5">0.767</text><text x="203.6" y="74" font-size="11" class="val-lab">0.803 · +3.6 pp</text>
+        </svg>
+        <p class="cap">Open circle = GDR-Net++ (BOP 2022 leaderboard) · filled = FoundationPose (CVPR 2024, Table 1). Mean AR and AUC ADD-S are different metrics; GDR-Net++ was not run here.</p>
       </div>
       <div class="card">
         <h3>Recall metrics</h3>
@@ -251,19 +262,17 @@
       strategies, as expected from deterministic demonstrations.</p>
     <div class="cols">
       <div class="card">
-        <h3>Trajectory diversity (jerk RMS · standard deviation)</h3>
-        <svg class="chart" viewBox="0 0 460 130" role="img" aria-label="Diversity: diffusion vs heuristic">
-          <text x="8" y="42" font-size="11" class="bar-lab">Diffusion</text>
-          <rect x="92" y="30" width="330" height="18" rx="3" fill="var(--accent)"/>
-          <text x="416" y="44" font-size="11" class="val-lab" text-anchor="end" style="fill:var(--surface)">0.364</text>
-          <text x="8" y="92" font-size="11" class="bar-lab">Heuristic</text>
-          <rect x="92" y="80" width="2" height="18" rx="1" fill="var(--muted)"/>
-          <text x="100" y="94" font-size="11" class="val-lab">≈ 0 (2·10⁻¹⁷)</text>
+        <h3>Time to sample one trajectory</h3>
+        <svg class="chart" viewBox="0 0 460 130" role="img" aria-label="Median sampling time: DDIM-25 79 ms, distilled 3.9 ms, threshold 50 ms">
+          <line x1="235.0" y1="14" x2="235.0" y2="106" stroke="var(--crit)" stroke-dasharray="4 4"/><text x="235.0" y="122" text-anchor="middle" font-size="10.5" fill="var(--crit)">50 ms</text>
+          <text x="4" y="44" font-size="10" class="bar-lab">DDIM-25</text><rect class="mv-tiempo" style="--ms:945ms;fill:var(--line-strong)" x="110" y="31" width="196.8" height="18" rx="2"/><text x="314.8" y="44" font-size="11" class="val-lab">78.7 ms</text>
+          <text x="4" y="88" font-size="10" class="bar-lab">Distilled, 1 step</text><rect class="mv-tiempo" style="--ms:47ms;fill:var(--good)" x="110" y="75" width="9.8" height="18" rx="2"/><text x="127.8" y="88" font-size="11" class="val-lab">3.9 ms</text>
         </svg>
-        <p class="cap">More spread = more multimodality. The heuristic generates no diversity.</p>
+        <p class="cap">Median of 100 single requests on a MacBook Pro M1. Bars fill 12× slower than the measured time. The thesis reported 118 ms for DDIM-25 in its own run.</p>
       </div>
       <div class="card">
         <h3>Evidence</h3>
+        <div class="mrow"><span class="m-k">Trajectory spread (jerk RMS, s.d.) · diffusion vs heuristic</span><span class="m-v" style="white-space:nowrap">0.364 · ≈ 0</span></div>
         <div class="mrow"><span class="m-k">Mean score · criterion ≥ 0.95</span><span class="m-v pos">0.96</span></div>
         <div class="mrow"><span class="m-k">Sampling latency, DDIM-25 · criterion &lt; 50 ms</span><span class="m-v neg">118 ms</span></div>
         <div class="mrow"><span class="m-k">Modes detected (silhouette) · criterion ≥ 3</span><span class="m-v neg">2</span></div>
@@ -286,11 +295,11 @@
         <text x="810" y="126" text-anchor="middle" font-size="11" fill="var(--crit)">10 s (threshold)</text>
         <text x="90" y="126" text-anchor="middle" font-size="11">0 s</text>
         <text x="10" y="42" font-size="12" class="bar-lab">YCB-V</text>
-        <rect x="90" y="30" width="453" height="20" rx="3" fill="var(--good)"/>
+        <rect class="mv-barra" x="90" y="30" width="453" height="20" rx="3" fill="var(--good)"/>
         <text x="553" y="45" font-size="12" class="val-lab">6.29 s</text>
         <text x="700" y="45" font-size="11" fill="var(--good)">margin 3.71 s</text>
         <text x="10" y="86" font-size="12" class="bar-lab">T-LESS</text>
-        <rect x="90" y="74" width="481" height="20" rx="3" fill="var(--good)"/>
+        <rect class="mv-barra" x="90" y="74" width="481" height="20" rx="3" fill="var(--good)"/>
         <text x="581" y="89" font-size="12" class="val-lab">6.68 s</text>
         <text x="700" y="89" font-size="11" fill="var(--good)">margin 3.32 s</text>
       </svg>
@@ -404,13 +413,25 @@
   </footer>
 </main>
 
+
+<script>
+  // Cada gráfico se dibuja una vez al entrar en vista. Sin JS o con «reducir movimiento», ya está dibujado.
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const alVer = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.replace('mv-espera', 'mv');
+      alVer.unobserve(e.target);
+    }), { threshold: 0.35 });
+    document.querySelectorAll('svg.chart').forEach(g => { g.classList.add('mv-espera'); alVer.observe(g); });
+  }
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}
 </script>
 <script type="module">
   // Vídeo demo: se reproduce solo al entrar en vista (inmersivo pero ligero)
   const vid = document.querySelector('.cine video');
-  if (vid) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vid.play().catch(()=>{}) : vid.pause()), {threshold: 0.5}).observe(vid);
+  if (vid) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && matchMedia('(prefers-reduced-motion: no-preference)').matches ? vid.play().catch(()=>{}) : vid.pause()), {threshold: 0.5}).observe(vid);
 
   // Visor 3D de la pieza generada (Three.js). Degrada con elegancia si no hay red/WebGL.
   const stage = document.getElementById('stage3d');
@@ -445,7 +466,7 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.08;
-    controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+    controls.autoRotate = matchMedia('(prefers-reduced-motion: no-preference)').matches; controls.autoRotateSpeed = 1.1;
     controls.enablePan = false; controls.minDistance = 0.06; controls.maxDistance = 0.6;
 
     new GLTFLoader().load('assets/pieza_escuadra.glb', (gltf) => {
