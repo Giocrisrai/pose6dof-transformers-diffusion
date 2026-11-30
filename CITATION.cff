@@ -13,6 +13,7 @@ type: software
 authors:
   - given-names: Giocrisrai
     family-names: Godoy Bonillo
+    orcid: "https://orcid.org/0000-0002-9749-3918"
     email: giocrisrai@gmail.com
   - given-names: José Miguel
     family-names: Carrasco
