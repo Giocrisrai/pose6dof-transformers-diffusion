@@ -14,7 +14,7 @@
 | **Notebook** | `notebooks/colab/01_foundationpose_eval.ipynb` |
 | **Schema checkpoint** | `v2_bop_targets_mask_per_gt_idx` |
 | **Hardware** | Google Colab — GPU NVIDIA Tesla T4 (16 GB) |
-| **CUDA / torch** | CUDA 12.1, torch 2.1.2+cu121 (lockfile: `requirements.colab.lock.txt`) |
+| **CUDA / torch** | CUDA 12.1, torch 2.1.2+cu121 (lockfile: `docs/reproducibilidad/colab_pip_freeze_2026-04-27.txt`) |
 | **MODE** | `dev` |
 | **MAX_SCENES** | 5 (de 12 escenas YCB-V test, de 20 T-LESS test_primesense) |
 | **MAX_IMAGES_PER_SCENE** | 50 |

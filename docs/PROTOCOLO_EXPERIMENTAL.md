@@ -42,7 +42,7 @@
 
 - Hardware GPU: NVIDIA Tesla T4 (Colab, free tier).
 - CUDA 12.1, PyTorch 2.1.2+cu121.
-- `requirements.colab.lock.txt` congelado.
+- `docs/reproducibilidad/colab_pip_freeze_2026-04-27.txt` congelado.
 - Pesos FP: scorer `2024-01-11-20-02-45/model_best.pth`, refiner `2023-10-28-18-33-37/model_best.pth`.
 - Refinamiento: `REGISTER_ITERATIONS=5`.
 

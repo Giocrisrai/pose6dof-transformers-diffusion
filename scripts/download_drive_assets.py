@@ -79,7 +79,8 @@ def download_asset(name: str) -> bool:
     print(f"    desde: {url}")
     print(f"    hacia: {dest.relative_to(REPO_ROOT)}")
     try:
-        gdown.download(url, str(dest), quiet=False, fuzzy=True)
+        # Por `id` y sin `fuzzy`: gdown 6 retiró esa opción.
+        gdown.download(id=asset["drive_id"], output=str(dest), quiet=False)
         actual_mb = dest.stat().st_size / (1024 * 1024)
         print(f"    OK: {actual_mb:.1f} MB descargados")
         return True

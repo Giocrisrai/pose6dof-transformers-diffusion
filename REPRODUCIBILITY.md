@@ -24,7 +24,7 @@ La reproducibilidad de las **versiones exactas** está garantizada por:
 
 1. **`docker/inference-gpu.Dockerfile`** — versiones pinneadas de torch 2.1.2+cu121,
    pytorch3d v0.7.8, nvdiffrast v0.3.3, FoundationPose commit fijo.
-2. **`requirements.colab.lock.txt`** — snapshot de versiones validadas en Colab Free,
+2. **`docs/reproducibilidad/colab_pip_freeze_2026-04-27.txt`** — snapshot de versiones validadas en Colab Free,
    regenerable automáticamente desde el notebook (última celda).
 3. **`pyproject.toml` + `uv.lock`** — gestor determinista de dependencias Python del proyecto.
 4. **`scripts/download_drive_assets.py`** — descarga reproducible de pesos y checkpoints

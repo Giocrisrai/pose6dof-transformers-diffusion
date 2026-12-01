@@ -353,7 +353,7 @@ Ver [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) para las alternativas soportadas:
 | Mac M1 sin GPU | Analisis local + Docker ROS 2 simulacion | $0 | REPRODUCIBILITY Opcion E |
 
 El `docker/inference-gpu.Dockerfile` congela torch 2.1.2+cu121 + pytorch3d v0.7.8 +
-nvdiffrast v0.3.3 + FoundationPose commit fijo. El `requirements.colab.lock.txt`
+nvdiffrast v0.3.3 + FoundationPose commit fijo. El `docs/reproducibilidad/colab_pip_freeze_2026-04-27.txt`
 documenta las versiones validadas en Colab Free.
 
 ## Evidencia experimental (respaldo del TFM)
@@ -368,7 +368,7 @@ el Cap. 6 del TFM están versionados en este repositorio para auditoría:
 | Resultados crudos | `experiments/results/foundationpose_eval/comparison_*.json` | Métricas agregadas (ADD/ADD-S/AUC/recalls) |
 | Predicciones por frame | `experiments/results/foundationpose_eval/predictions_*.json` | Pose estimada por imagen para reproducibilidad |
 | Figuras Cap. 6 | `experiments/results/chapter6_figures/` | PNG y `fp_results_table.tex` generados por `experiments/generate_chapter6_figures.py` |
-| Lockfile Colab | `requirements.colab.lock.txt` | `pip freeze` del entorno Colab que produjo los resultados |
+| Lockfile Colab | `docs/reproducibilidad/colab_pip_freeze_2026-04-27.txt` | `pip freeze` del entorno Colab que produjo los resultados |
 | Contenedor GPU equivalente | `docker/inference-gpu.Dockerfile` | torch 2.1.2+cu121, pytorch3d v0.7.8, FP commit fijo |
 
 Resumen de un golpe de vista (run del 2026-04-26/27, JSON
