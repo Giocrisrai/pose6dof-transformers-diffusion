@@ -12,7 +12,7 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24719056.svg)](https://doi.org/10.5281/zenodo.24719056)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-337%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-343%20passing-brightgreen)](tests/)
 [![Bootstrap CI](https://img.shields.io/badge/bootstrap-CI%2095%25-purple)](experiments/results/local_metrics_with_bootstrap.json)
 [![Exploraciones post-TFM](https://img.shields.io/badge/exploraciones-13%2F13%20%E2%9C%85-success)](docs/PLAN_EXPLORACIONES_POST_TFM.md)
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
@@ -310,7 +310,7 @@ uv sync
 pip install -e ".[dev,colab]"
 
 # Tests
-pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 337 passing (sin GPU ni simulador)
+pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 343 passing (sin GPU ni simulador)
 
 # Descargar datasets BOP (requiere ~30 GB)
 bash scripts/download_datasets.sh

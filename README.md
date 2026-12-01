@@ -11,7 +11,7 @@
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24719056.svg)](https://doi.org/10.5281/zenodo.24719056)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-337%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-343%20passing-brightgreen)](tests/)
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
 
 A perception and planning pipeline for industrial bin picking. A robot has to pick
@@ -78,7 +78,7 @@ cd pose6dof-transformers-diffusion
 
 uv sync --all-extras          # or: pip install -e ".[dev,colab]"
 
-pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 337 passing (no GPU, no simulator)
+pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 343 passing (no GPU, no simulator)
 ```
 
 The test suite needs neither a GPU nor the simulator. Tests marked `integration`

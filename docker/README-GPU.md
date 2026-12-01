@@ -132,6 +132,10 @@ run-inference smoke
     └── model_best.pth            # ~65 MB
 ```
 
+Los pesos se obtienen de la carpeta oficial de NVIDIA con
+`python scripts/download_drive_assets.py --what foundationpose`
+(quedan en `data/models/foundationpose/`). Licencia de NVIDIA: solo uso no comercial.
+
 ## Comparativa Colab vs Contenedor
 
 | Aspecto | Colab Free | Contenedor GPU |

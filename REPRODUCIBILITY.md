@@ -27,8 +27,9 @@ La reproducibilidad de las **versiones exactas** está garantizada por:
 2. **`docs/reproducibilidad/colab_pip_freeze_2026-04-27.txt`** — snapshot de versiones validadas en Colab Free,
    regenerable automáticamente desde el notebook (última celda).
 3. **`pyproject.toml` + `uv.lock`** — gestor determinista de dependencias Python del proyecto.
-4. **`scripts/download_drive_assets.py`** — descarga reproducible de pesos y checkpoints
-   desde Drive (FoundationPose scorer/refiner, predicciones FP YCB-V/T-LESS). Ejecutar
+4. **`scripts/download_drive_assets.py`** — descarga los pesos de FoundationPose
+   (scorer/refiner) desde la carpeta oficial de NVIDIA. Las predicciones FP YCB-V/T-LESS
+   ya están en el repositorio. Ejecutar
    `python scripts/download_drive_assets.py --list` para ver el manifest.
 
 ---
@@ -208,20 +209,24 @@ Si otra persona retoma este TFM (o el propio autor tras una pausa):
 1. **Clonar el repo**: `git clone ...`.
 2. **Leer**: `README.md` → este `REPRODUCIBILITY.md` → `PLANNING.md` → `docs/`.
 3. **Setup local Mac M1**: `uv sync --all-extras`, `pytest tests/`.
-4. **Descargar assets desde Drive**: `python scripts/download_drive_assets.py --what all`
-   (se descargan pesos FP scorer/refiner ~256 MB y checkpoints de predicciones).
+4. **Descargar los pesos**: `python scripts/download_drive_assets.py --what foundationpose`
+   (FP scorer/refiner, ~246 MB). Los checkpoints de predicciones ya vienen con el clon.
 5. **Primer run GPU**: Opción A (Colab Free) con el notebook, `MODE='smoke'`.
-6. **Análisis local sin GPU**: con los checkpoints ya descargados,
+6. **Análisis local sin GPU**: con los checkpoints del repositorio,
    `notebooks/colab/03_results_analysis.ipynb` recomputa métricas BOP y genera figuras.
 7. **Escalar**: si quiere runs completos → Opción B (Kaggle) o C (Dockerfile en Vast.ai).
 
 ---
 
-## Manifest de assets en Drive
+## Manifest de assets
 
-Los siguientes binarios pesados se descargan desde Google Drive con el script
-`scripts/download_drive_assets.py`. No se commitean al repositorio (exceden
-límites razonables de git). Sus IDs son fijos y reproducibles:
+Los pesos de FoundationPose se descargan con `scripts/download_drive_assets.py`
+desde la [carpeta oficial](https://drive.google.com/drive/folders/1DFezOAD0oD1BblsXVxqDsl8fj0qzB82i)
+que enlaza [NVlabs/FoundationPose](https://github.com/NVlabs/FoundationPose). No se
+commitean ni se redistribuyen: son de NVIDIA y su
+[licencia](https://github.com/NVlabs/FoundationPose/blob/main/LICENSE) solo permite uso
+no comercial (investigación o evaluación). El script comprueba su tamaño exacto. Los
+checkpoints de predicciones sí están versionados en el repositorio:
 
 | Asset | Tamaño | Destino | Uso |
 |-------|-------:|---------|-----|

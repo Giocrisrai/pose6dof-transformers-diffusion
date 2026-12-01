@@ -114,8 +114,8 @@ Cada ejecución genera un `RUN_CARD.md` trazable hasta el commit del repo.
 
 ### Métricas FP propias (recomputadas localmente con bootstrap CI 95 %)
 
-> Tras descargar checkpoints desde Drive (`scripts/download_drive_assets.py --what checkpoints`)
-> y recomputar con `experiments/recompute_metrics_with_bootstrap.py` usando matching `gt_idx`
+> Con los checkpoints versionados en `experiments/checkpoints/`,
+> recomputadas con `experiments/recompute_metrics_with_bootstrap.py` usando matching `gt_idx`
 > correcto y bootstrap no paramétrico B = 1000:
 
 | Dataset | n eval. | ADD med. (mm) | ADD-S med. (mm) | Recall@10mm ADD-S [IC 95 %] | AUC ADD-S@50mm [IC 95 %] |

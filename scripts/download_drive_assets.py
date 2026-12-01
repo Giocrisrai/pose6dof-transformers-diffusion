@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Descarga reproducible de pesos y assets desde Google Drive.
+"""Descarga reproducible de pesos y predicciones desde Google Drive.
 
 Uso:
     python scripts/download_drive_assets.py [--what foundationpose|checkpoints|all]
@@ -7,9 +7,13 @@ Uso:
 Requiere `gdown`:
     pip install gdown
 
-Nota: los IDs apuntan al Drive del autor del TFM (giocrisrai@gmail.com).
-Para reproducibilidad publica, los archivos deben tener acceso "cualquiera con
-el enlace" o estar mirroreados en un release de GitHub.
+Los pesos de FoundationPose se descargan de la carpeta oficial enlazada en el
+README de NVlabs/FoundationPose, no de una copia propia. Son de NVIDIA y su
+licencia solo permite uso no comercial (investigación o evaluación).
+
+Las predicciones (`checkpoints`) ya están versionadas en el repositorio: el
+script las omite si existen. Sus IDs apuntan al Drive del autor del TFM y no
+son públicos; si faltan, se recuperan con `git checkout -- <ruta>`.
 """
 from __future__ import annotations
 
@@ -20,18 +24,23 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+FP_OFICIAL = "https://drive.google.com/drive/folders/1DFezOAD0oD1BblsXVxqDsl8fj0qzB82i"
+FP_LICENCIA = "https://github.com/NVlabs/FoundationPose/blob/main/LICENSE"
+
 # ─── Manifest de assets en Drive ──────────────────────────────────
 ASSETS: dict = {
     "foundationpose_scorer": {
-        "drive_id": "1DJlDdd4rnqiPjOpemxfn1Y7bawjYoGIY",
+        "drive_id": "1Zdjnkn4EHOI5_k08apofwRgTjWpai4E4",
         "dest": "data/models/foundationpose/2024-01-11-20-02-45/model_best.pth",
         "size_mb": 181.4,
+        "size_bytes": 190_229_389,
         "description": "FoundationPose scorer (Wen et al., 2024)",
     },
     "foundationpose_refiner": {
-        "drive_id": "1Ozomqy6t0-dt9ixDCxeaa9Q0P_AIZiBu",
+        "drive_id": "1E9FPB5WFIBMLrOJqZLpoVOK4Mjzrrxhv",
         "dest": "data/models/foundationpose/2023-10-28-18-33-37/model_best.pth",
         "size_mb": 65.1,
+        "size_bytes": 68_220_109,
         "description": "FoundationPose refiner (Wen et al., 2024)",
     },
     "fp_checkpoint_ycbv": {
@@ -60,7 +69,29 @@ def ensure_gdown():
         import gdown  # noqa: F401
     except ImportError:
         print("[setup] instalando gdown ...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "gdown>=5.2"])
+        try:
+            subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "gdown>=5.2"])
+        except subprocess.CalledProcessError:
+            # Los entornos creados con uv no traen pip.
+            sys.exit("[!] No se pudo instalar gdown. Prueba: uv pip install 'gdown>=5.2'")
+
+
+def verificar_tamano(asset: dict, ruta: Path) -> None:
+    """Lanza ValueError si el archivo no tiene el tamaño exacto esperado."""
+    esperado = asset.get("size_bytes")
+    real = ruta.stat().st_size
+    if esperado is not None and real != esperado:
+        raise ValueError(
+            f"tamaño inesperado en {ruta}: {real} bytes (se esperaban {esperado}); "
+            "bórralo y vuelve a descargarlo"
+        )
+
+
+def sugerencia(name: str) -> str:
+    """Indica cómo conseguir a mano un asset que no se pudo descargar."""
+    if name in GROUPS["foundationpose"]:
+        return f"descarga manual desde la carpeta oficial de NVIDIA: {FP_OFICIAL}"
+    return f"está versionado en el repositorio: git checkout -- {ASSETS[name]['dest']}"
 
 
 def download_asset(name: str) -> bool:
@@ -69,6 +100,11 @@ def download_asset(name: str) -> bool:
     dest.parent.mkdir(parents=True, exist_ok=True)
 
     if dest.exists():
+        try:
+            verificar_tamano(asset, dest)
+        except ValueError as e:
+            print(f"  [error] {name}: {e}")
+            return False
         size_mb = dest.stat().st_size / (1024 * 1024)
         print(f"  [skip] {name}: ya existe ({size_mb:.1f} MB) en {dest.relative_to(REPO_ROOT)}")
         return True
@@ -81,12 +117,13 @@ def download_asset(name: str) -> bool:
     try:
         # Por `id` y sin `fuzzy`: gdown 6 retiró esa opción.
         gdown.download(id=asset["drive_id"], output=str(dest), quiet=False)
+        verificar_tamano(asset, dest)
         actual_mb = dest.stat().st_size / (1024 * 1024)
         print(f"    OK: {actual_mb:.1f} MB descargados")
         return True
     except Exception as e:
         print(f"    FALLO: {e}")
-        print(f"    Sugerencia: descarga manual desde Drive con ID {asset['drive_id']}")
+        print(f"    Sugerencia: {sugerencia(name)}")
         return False
 
 
@@ -114,7 +151,10 @@ def main():
 
     targets = GROUPS[args.what]
     print(f"[download_drive_assets] descargando grupo '{args.what}' ({len(targets)} assets)...")
-    ensure_gdown()
+    if set(targets) & set(GROUPS["foundationpose"]):
+        print(f"[licencia] pesos FoundationPose de NVIDIA, solo uso no comercial: {FP_LICENCIA}")
+    if any(not (REPO_ROOT / ASSETS[n]["dest"]).exists() for n in targets):
+        ensure_gdown()
 
     failed = []
     for name in targets:

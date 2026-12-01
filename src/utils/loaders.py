@@ -111,7 +111,7 @@ def load_predictions_with_gt(
     if not ckpt_path.exists():
         raise FileNotFoundError(
             f"Checkpoint no encontrado: {ckpt_path}\n"
-            f"Ejecuta: python scripts/download_drive_assets.py --what checkpoints"
+            f"Está versionado en el repositorio: git checkout -- {info['checkpoint']}"
         )
     if not data_path.exists():
         raise FileNotFoundError(
