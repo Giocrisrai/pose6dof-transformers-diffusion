@@ -117,6 +117,16 @@ language-llm = [
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+# El bloqueo (uv.lock) se resuelve solo para 3.11.5+: varias correcciones de seguridad
+# (Pillow 13, filelock, soupsieve...) ya no se publican para 3.10. El paquete sigue
+# aceptando 3.10 (ROS 2 Humble) instalado con pip.
+environments = [
+    "python_full_version >= '3.11.5' and sys_platform == 'linux'",
+    "python_full_version >= '3.11.5' and sys_platform == 'darwin'",
+    "python_full_version >= '3.11.5' and sys_platform == 'win32'",
+]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
 
