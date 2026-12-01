@@ -10,6 +10,8 @@ abstract: >-
   ROS 2 / CoppeliaSim), notebooks reproducibles en Google Colab y un contenedor
   Docker GPU con versiones congeladas para reproducibilidad estricta.
 type: software
+version: 0.3.0
+date-released: "2026-12-01"
 authors:
   - given-names: Giocrisrai
     family-names: Godoy Bonillo
