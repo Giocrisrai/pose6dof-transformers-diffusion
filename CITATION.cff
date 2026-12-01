@@ -12,6 +12,7 @@ abstract: >-
 type: software
 version: 0.3.0
 date-released: "2026-12-01"
+doi: 10.5281/zenodo.24719056
 authors:
   - given-names: Giocrisrai
     family-names: Godoy Bonillo
