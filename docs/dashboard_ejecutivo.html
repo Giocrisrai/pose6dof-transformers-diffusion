@@ -1,10 +1,10 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TFM · Pose 6-DoF · Dashboard</title><meta property="og:title" content="6-DoF pose estimation for robotic bin picking"><meta property="og:description" content="FoundationPose + Diffusion Policy, validated on YCB-Video and T-LESS and run end to end in simulation. MSc thesis results dashboard."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🤖</text></svg>"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TFM · Pose 6-DoF · Dashboard</title><meta property="og:title" content="6-DoF pose estimation for robotic bin picking"><meta property="og:description" content="FoundationPose + Diffusion Policy, validated on YCB-Video and T-LESS and run end to end in simulation. MSc thesis results dashboard."><meta property="og:type" content="website"><meta name="description" content="Resultados de un TFM sobre estimación de pose 6-DoF para bin picking robótico: FoundationPose alcanza AUC ADD-S 0.908 (YCB-V) y 0.957 (T-LESS), Diffusion Policy planifica el agarre y el ciclo completo corre bajo 10 s en simulación."><meta property="og:url" content="https://giocrisrai.github.io/pose6dof-transformers-diffusion/dashboard_ejecutivo.html"><meta property="og:image" content="https://giocrisrai.github.io/pose6dof-transformers-diffusion/assets/og_dashboard.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dashboard header: hypothesis verdicts and key results (AUC ADD-S 0.908 / 0.957, E2E cycle p95 6.29 s / 6.68 s)"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="https://giocrisrai.github.io/pose6dof-transformers-diffusion/"><link rel="alternate" hreflang="es" href="https://giocrisrai.github.io/pose6dof-transformers-diffusion/dashboard_ejecutivo.html"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🤖</text></svg>"></head><body>
 <style>
   :root {
-    --ink: #0d1620; --ink-soft: #33465a; --muted: #64788d;
+    --ink: #0d1620; --ink-soft: #33465a; --muted: #5b6e82;
     --bg: #f4f6f9; --surface: #ffffff; --line: #e0e6ec; --line-strong: #c8d2dc;
     --accent: #0098cd; --accent-deep: #006f9c; --accent-wash: #e2f2fa;
-    --good: #128a5b; --good-wash: #dcf3e8; --warn: #b5760c; --warn-wash: #fbf0d9; --crit: #c0392b;
+    --good: #0d7a50; --good-wash: #dcf3e8; --warn: #8f5c06; --warn-wash: #fbf0d9; --crit: #c0392b;
     --grid: #eef2f6;
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, monospace;
     --sans: "Inter var", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
@@ -20,9 +20,9 @@
     }
   }
   :root[data-theme="light"] {
-    --ink: #0d1620; --ink-soft: #33465a; --muted: #64788d; --bg: #f4f6f9; --surface: #fff;
+    --ink: #0d1620; --ink-soft: #33465a; --muted: #5b6e82; --bg: #f4f6f9; --surface: #fff;
     --line: #e0e6ec; --line-strong: #c8d2dc; --accent: #0098cd; --accent-deep: #006f9c;
-    --accent-wash: #e2f2fa; --good: #128a5b; --good-wash: #dcf3e8; --warn: #b5760c;
+    --accent-wash: #e2f2fa; --good: #0d7a50; --good-wash: #dcf3e8; --warn: #8f5c06;
     --warn-wash: #fbf0d9; --crit: #c0392b; --grid: #eef2f6; --sh: 0 1px 2px rgba(13,22,32,.05), 0 2px 8px rgba(13,22,32,.04);
   }
   :root[data-theme="dark"] {
@@ -42,6 +42,9 @@
   .cols > *, .kpis > *, .guard > * { min-width: 0; }
   .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   a { color: var(--accent-deep); }
+  /* foco visible para teclado */
+  :focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; border-radius: 4px; }
+  video:focus-visible { outline-offset: -2px; }
 
   /* ---- header ---- */
   header { border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -53,7 +56,8 @@
     text-wrap: balance; font-weight: 720; max-width: 16ch; }
   .sub { color: var(--muted); margin: 10px 0 0; font-size: 15px; max-width: 46ch; }
   .lang { font-family: var(--mono); font-size: 12px; margin: 0 0 12px; text-align: right; }
-  .lang a { text-decoration: none; font-weight: 600; }
+  .lang a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center;
+    min-height: 40px; padding: 0 8px; margin: -13px -8px; } /* objetivo táctil >= 40 px sin mover el layout */
   .verdicts { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px;
     display: inline-flex; align-items: center; gap: 7px; border: 1px solid transparent; }
@@ -151,6 +155,7 @@
     .kpis { grid-template-columns: 1fr; }
     h1 { font-size: 26px; }
     .kpi .k-val { font-size: 24px; }
+    .ptable th, .ptable td { padding: 9px 6px; }
   }
 
   /* ---- movimiento: los datos se ven siempre; con JS y sin «reducir movimiento», cada gráfico se
@@ -381,7 +386,7 @@
       <div class="card">
         <h3>Demo · pick en CoppeliaSim (3ª persona + HUD)</h3>
         <div class="cine">
-          <video class="demo-vid" controls muted loop playsinline preload="none" poster="assets/demo_cine_poster.jpg">
+          <video class="demo-vid" aria-label="Vídeo: pick simulado de la escuadra en L en CoppeliaSim, vista en tercera persona con HUD" controls muted loop playsinline preload="none" poster="assets/demo_cine_poster.jpg">
             <source src="assets/demo_cine.mp4" type="video/mp4">
           </video>
         </div>
