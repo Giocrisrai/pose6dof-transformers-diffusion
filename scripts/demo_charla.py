@@ -3,7 +3,7 @@
 y la Diffusion Policy genera N trayectorias en tiempo real.
 
 Tres vistas:
-  1. Nube de caminos (multimodalidad) — gráfico 3D.
+  1. Nube de caminos (muestreo estocástico) — gráfico 3D.
   2. 🎬 Visor 3D interactivo (three.js, vendorizado — funciona sin internet):
      ciclo didáctico VER → IMAGINAR CAMINOS → ELEGIR → EJECUTAR → DEPOSITAR,
      con física de caída en la bandeja, 4 cámaras conmutables y un botón de

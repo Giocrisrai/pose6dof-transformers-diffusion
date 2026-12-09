@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analisis de diversidad multimodal de Diffusion Policy vs heuristico determinista.
+"""Analisis de diversidad de trayectorias de Diffusion Policy vs heuristico determinista.
 
 NOTA (noviembre 2026). Este script respalda la cifra K = 2 de la memoria y se
 conserva tal cual. Tiene dos limitaciones conocidas: arma la condicion como
@@ -7,7 +7,7 @@ conserva tal cual. Tiene dos limitaciones conocidas: arma la condicion como
 agrupando escenas distintas. El analisis corregido, por pose, esta en
 experiments/exp28_multimodality_per_pose.py (docs/exploraciones/14_*).
 
-Objetivo: cuantificar la capacidad multimodal del modelo entrenado mediante
+Objetivo: cuantificar la dispersion de las muestras del modelo entrenado mediante
 K-means sobre N trayectorias muestreadas para una misma pose, y compararlo
 con un planificador heuristico que produce una unica solucion.
 
@@ -90,7 +90,7 @@ def heuristic_trajectory(t_obj, horizon=16, action_dim=7):
 
 
 def main():
-    print("[exp8] Analisis de diversidad multimodal")
+    print("[exp8] Analisis de diversidad de trayectorias")
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     planner = load_planner(device)
     scheduler = SimpleDDPMScheduler(num_timesteps=100)
@@ -192,7 +192,7 @@ def main():
         print(f"  [warn] sklearn fallo: {e}")
         summary["best_n_modes_silhouette"] = None
 
-    # Plot 1: PCA de trayectorias para visualizar multimodalidad
+    # Plot 1: PCA de trayectorias para visualizar la dispersion
     try:
         import matplotlib.pyplot as plt
         from sklearn.decomposition import PCA
@@ -212,7 +212,7 @@ def main():
                             label=f'Escena {i+1} (obj_id={preds[i]["obj_id"]})', alpha=0.6, s=40)
         axes[0].set_xlabel(f'PC1 ({pca.explained_variance_ratio_[0]*100:.1f}%)')
         axes[0].set_ylabel(f'PC2 ({pca.explained_variance_ratio_[1]*100:.1f}%)')
-        axes[0].set_title(f'Diversidad multimodal Diffusion Policy\n({N_SAMPLES} muestras × {len(preds)} escenas)')
+        axes[0].set_title(f'Dispersion de trayectorias Diffusion Policy\n({N_SAMPLES} muestras × {len(preds)} escenas)')
         axes[0].legend(fontsize=9)
         axes[0].grid(True, alpha=0.3)
 

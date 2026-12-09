@@ -35,7 +35,7 @@
 
 **Aplicación**:
 - Capacidad de generalización a *novel objects* heredada de FoundationPose: no requiere reentrenamiento por SKU.
-- Diffusion Policy multimodal: el robot puede elegir entre múltiples estrategias de agarre cuando hay ambigüedad.
+- Diffusion Policy muestrea varias trayectorias de agarre por pose; ofrecer estrategias de agarre alternativas reales exige demostraciones que las contengan (línea futura).
 - Sistema híbrido local + Colab T4: deployment económico en cells de picking.
 
 **Casos concretos**:
@@ -80,7 +80,7 @@
 
 **Aplicación**:
 - Robustez ante oclusión hasta 70 % validada (exp6).
-- Diffusion Policy genera trayectorias multimodales adecuadas para objetos en orientaciones impredecibles.
+- Diffusion Policy genera trayectorias de agarre condicionadas a la pose estimada, adecuadas para objetos en orientaciones impredecibles.
 - Pipeline reproducible en hardware accesible: viable para PYMES de reciclaje.
 
 **Casos concretos**:
@@ -167,7 +167,7 @@ Pipeline TFM: ejecuta percepción → planificación → agarre
 
 Servidor con endpoints:
 - `POST /predict-pose` — recibe imagen RGB-D + modelo CAD, devuelve pose 6-DoF
-- `POST /plan-grasp` — recibe pose, devuelve trayectoria multimodal
+- `POST /plan-grasp` — recibe pose, devuelve trayectoria de agarre muestreada
 - `POST /e2e` — pipeline completo en un endpoint
 - `GET /docs` — OpenAPI Swagger automático
 
@@ -202,7 +202,7 @@ Posibilidad de publicar en Hugging Face Spaces para que la comunidad pueda proba
 | **CVPR Workshops** | Reproducibilidad de FP+Diffusion sin GPU dedicada | Short paper |
 | **ICRA** | PBVS + Diffusion integrado en SE(3) | Full paper |
 | **IROS** | Análisis de robustez/escalabilidad en bin picking | Full paper |
-| **CoRL** | Diffusion Policy multimodal para grasp planning | Workshop |
+| **CoRL** | Diffusion Policy para grasp planning con demostraciones diversas | Workshop |
 | **BOP Challenge** | Submission oficial con toolkit C++ | Challenge |
 
 ### 4.2. Posicionamiento comercial

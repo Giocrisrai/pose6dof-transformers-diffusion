@@ -89,7 +89,7 @@ readme = (REPO / "README.md").read_text()
 check("README.AUC 0.908/0.957", num_in(readme, CANON["auc_ycbv"], 3) and num_in(readme, CANON["auc_tless"], 3))
 check("README.cycle p95 6.29/6.68", num_in(readme, CANON["p95_ycbv"], 2) and num_in(readme, CANON["p95_tless"], 2))
 
-# ── 5. H2 (diversidad multimodal) + robustez (Iter8) + clutter (Iter9) ─
+# ── 5. H2 (diversidad de trayectorias) + robustez (Iter8) + clutter (Iter9) ─
 # La tabla E2E del README en español cita los p95 por etapa del mismo JSON
 readme_es = (REPO / "README.es.md").read_text()
 e2e_p95 = [str(round(e2e["datasets"][d][k]["p95"]))
@@ -102,11 +102,11 @@ rob = json.loads((RES / "pick_with_diffusion/eval_v8_robustez.json").read_text()
 clt = json.loads((RES / "pick_with_diffusion/eval_v9_clutter.json").read_text())
 prof = json.loads((RES / "exp10_profiling/exp10_results.json").read_text())
 
-# H2: Diffusion Policy es multimodal (>=2 modos) y más diverso que la heurística
+# H2: cifra de la memoria (>=2 modos, agrupando escenas) y más dispersión que la heurística
 n_modes = div["best_n_modes_silhouette"]
 diff_std = div["diffusion_jerk_rms"]["std"]
 heur_std = div["heuristic_jerk_rms"]["std"]
-check("H2.diffusion multimodal (>=2 modos)", n_modes >= 2, f"modos={n_modes}")
+check("H2.modos de la memoria (>=2, agrupando escenas)", n_modes >= 2, f"modos={n_modes}")
 # El veredicto publicado de H2 sigue al de la memoria: parcialmente aceptada,
 # porque el muestreo DDIM-25 supera los 50 ms y hay menos de 3 modos.
 h2_parcial = round(prof["diffusion_profiles_by_steps"]["25"]["full_sample_ms"]["mean"]) >= 50 or n_modes < 3

@@ -303,7 +303,7 @@ class DiffusionGraspPlanner:
 
         Args:
             object_pose: (4, 4) SE(3) pose of target object
-            n_samples: number of trajectory samples (multimodal)
+            n_samples: number of trajectory samples (stochastic sampling)
             cond: optional precomputed (1, 64) cond tensor. If None, the
                   default `encode_observation(object_pose)` is used.
 

@@ -262,7 +262,7 @@ Pipeline de percepcion y planificacion robotica para bin picking industrial que 
 
 - **FoundationPose** (Wen et al., CVPR 2024) -- Estimacion de pose 6-DoF mediante atencion cruzada 2D-3D en SE(3)
 - **GDR-Net++** (Wang et al., CVPR 2021) -- Baseline comparativo, regression directa de geometria
-- **Diffusion Policy** (Chi et al., RSS 2023) -- Generacion de trayectorias de agarre multimodales mediante SDEs
+- **Diffusion Policy** (Chi et al., RSS 2023) -- Generacion de trayectorias de agarre por denoising iterativo (SDEs)
 
 ### Fundamentos Matematicos
 - Grupos de Lie: SE(3), SO(3) -- exponential/logarithmic maps

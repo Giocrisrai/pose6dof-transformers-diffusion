@@ -115,7 +115,7 @@ def build():
     # --- Validacion E2E ---
     g.node("val", label=html_node(
         "Validacion E2E",
-        "H1 AUC ADD-S · H2 score multimodal<br/>H3 cycle p95 &lt; 10 s · Bootstrap CI 95 %"),
+        "H1 AUC ADD-S · H2 score de trayectoria<br/>H3 cycle p95 &lt; 10 s · Bootstrap CI 95 %"),
         fillcolor=C["output"], color=C["output"])
 
     # --- Aporte TFM (caja informativa) ---

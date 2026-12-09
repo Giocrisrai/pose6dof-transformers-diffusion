@@ -8,7 +8,7 @@ Muestra:
 - Metricas FP con bootstrap CI 95%
 - Curvas de robustez (oclusion + ruido)
 - Profiling pipeline (cuello de botella)
-- Diversidad multimodal Diffusion
+- Diversidad de trayectorias muestreadas (Diffusion)
 - Convergencia PBVS
 - Per-object analysis
 - Video demo MP4 + diagrama arquitectura
@@ -983,7 +983,7 @@ elif section == "🎯 Hipótesis":
     - **Criterio**: score ≥ 0.95, muestreo < 50 ms y ≥ 3 modos
     - **Resultado**: score medio 0.96; muestreo 118 ms con DDIM-25 (profiling del pipeline; 133 ms en la ablación dedicada)
     - **Modelo entrenado local**: M1 Pro/MPS, 30 epochs, MSE 0.020
-    - **Diversidad emergente**: 2 modos detectados (silhouette 0.476), endpoint dispersión 58.6 cm
+    - **Agrupamiento en la memoria**: 2 modos contando cinco escenas juntas (silhouette 0.476), dispersión de endpoints 58.6 cm; medido por pose no aparecen estrategias de agarre alternativas (exploración 14)
     """)
 
     st.markdown("### H3 — Viabilidad industrial sin GPU dedicada")
@@ -1066,19 +1066,19 @@ elif section == "⚙️ Profiling":
         )
 
 elif section == "🌳 Diversidad":
-    st.title("Diversidad multimodal Diffusion Policy")
+    st.title("Diversidad de trayectorias de Diffusion Policy")
     img1 = load_image("experiments/results/exp8_diversity/fig_diversity_pca.png")
     img2 = load_image("experiments/results/exp9_3d_viz/fig_trajectories_3d.png")
     if img1:
         st.image(img1, caption="PCA 2D + comparación jerk Diffusion vs heurístico")
     if img2:
-        st.image(img2, caption="50 trayectorias 3D — multimodal")
+        st.image(img2, caption="50 trayectorias 3D muestreadas para una misma pose")
 
     data = load_json("experiments/results/exp8_diversity/exp8_results.json")
     if data:
         col1, col2, col3 = st.columns(3)
         col1.metric("# muestras", data.get("n_samples_per_scene", 0) * data.get("n_scenes", 0))
-        col2.metric("Modos detectados", data.get("best_n_modes_silhouette", "?"))
+        col2.metric("Modos (agrupando escenas)", data.get("best_n_modes_silhouette", "?"))
         col3.metric("Jerk Diffusion", f"{data.get('diffusion_jerk_rms', {}).get('mean', 0):.3f}")
 
 elif section == "🎮 PBVS":
@@ -1232,7 +1232,7 @@ elif section == "🎬 Video":
     with col_b:
         st.markdown(
             "**2. Planificacion Diffusion**\n\n"
-            "Diffusion Policy genera **10 trayectorias multimodales** "
+            "Diffusion Policy muestrea **10 trayectorias de agarre** "
             "condicionadas a la pose en **~ 90 ms (DDIM-25)**. El HUD pasa "
             "a *PLANIFICACION DIFFUSION*."
         )
@@ -1249,9 +1249,10 @@ elif section == "🎬 Video":
         "- **H1** *(precision de pose)*: el cubo virtual de FoundationPose se "
         "superpone correctamente con la pieza real -> AUC ADD-S = 0.908 YCB-V "
         "/ 0.957 T-LESS.\n"
-        "- **H2** *(planificacion multimodal)*: cada ejecucion genera multiples "
-        "trayectorias alternativas, no una sola -> diversidad emergente sin "
-        "modos colapsados.\n"
+        "- **H2** *(planificacion multimodal)*: cada ejecucion muestrea varias "
+        "trayectorias, no una sola, con score medio 0.96; medido por pose no "
+        "aparecen estrategias de agarre alternativas (demostraciones "
+        "deterministas).\n"
         "- **H3** *(viabilidad sin GPU dedicada)*: el HUD lateral muestra TOTAL "
         "ciclo < 10 s ejecutado en MacBook Pro M1 Pro + Colab T4."
     )

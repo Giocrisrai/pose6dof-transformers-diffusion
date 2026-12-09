@@ -162,7 +162,7 @@ def build_decision_card(pred, dataset, model, scheduler, device):
 
     # PANEL C — Trayectorias Diffusion
     axC = fig.add_subplot(gs[1, 0], projection='3d')
-    axC.set_title(f"3. PLANIFICACION (Diffusion Policy)\n10 trayectorias multimodales · "
+    axC.set_title(f"3. PLANIFICACION (Diffusion Policy)\n10 trayectorias muestreadas · "
                   f"{diff_ms:.0f} ms/trayectoria",
                   fontsize=11, fontweight='bold', color='#35876B', pad=10)
     for traj in trajs:

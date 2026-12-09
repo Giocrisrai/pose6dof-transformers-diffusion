@@ -49,7 +49,7 @@ def ddim_sample(planner, scheduler, cond, device, n_steps=25):
 
 
 def main():
-    print("[exp9] Visualizacion 3D de trayectorias multimodales")
+    print("[exp9] Visualizacion 3D de trayectorias muestreadas")
     device = "mps" if torch.backends.mps.is_available() else "cpu"
 
     planner = ConditionalUNet1D(action_dim=7, horizon=16, cond_dim=64, hidden_dim=128).to(device)
@@ -138,7 +138,7 @@ def main():
             ax.legend(loc='upper left', fontsize=9)
         ax.grid(True, alpha=0.3)
 
-    fig.suptitle(f'Trayectorias Diffusion Policy multimodales ({N} muestras) vs heurístico — pose objetivo obj_id={pred["obj_id"]} (YCB-V)',
+    fig.suptitle(f'Trayectorias muestreadas por Diffusion Policy ({N} muestras) vs heurístico — pose objetivo obj_id={pred["obj_id"]} (YCB-V)',
                   fontsize=13, weight='bold', y=1.02)
     plt.tight_layout()
     plt.savefig(OUT / 'fig_trajectories_3d.png', dpi=180, bbox_inches='tight')

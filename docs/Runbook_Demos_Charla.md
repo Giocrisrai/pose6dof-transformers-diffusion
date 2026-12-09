@@ -140,7 +140,7 @@ cd ~/Documents/MATLAB/TFM/repo_tfm
 | Gancho + video | 1-2 | 0:00–3:00 |
 | Por qué es difícil | 3-4 | 3:00–9:00 |
 | Cómo ve (pose 6-DoF, FoundationPose) | 5-6 | 9:00–17:00 |
-| Cómo decide (difusión, multimodal) | 7-9 | 17:00–23:00 |
+| Cómo decide (difusión, muestreo de trayectorias) | 7-9 | 17:00–23:00 |
 | **DEMO 1 Gradio** | 10 | 23:00–31:00 |
 | Pipeline completo | 11 | 31:00–33:00 |
 | **DEMO 2 CoppeliaSim** (+plan B) | 12-13 | 33:00–40:00 |

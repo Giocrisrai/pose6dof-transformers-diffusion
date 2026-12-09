@@ -17,7 +17,7 @@
 ### Pipeline core (TFM, junio 2026)
 
 ✅ FoundationPose 6-DoF · AUC ADD-S 0.908 YCB-V / 0.957 T-LESS
-✅ Diffusion Policy multimodal · MSE 0.0022 noise pred
+✅ Diffusion Policy · MSE 0.0022 noise pred
 ✅ PBVS en SE(3) · convergencia 100 % en 50 muestras
 ✅ Cycle E2E p95 < 7 s en CoppeliaSim con robot Ragnar
 ✅ Bootstrap CI 95 % B=1000 en todas las métricas clave
@@ -40,7 +40,7 @@
 
 **Capacidades del sistema actual (sólo simulación, todo open-source MIT):**
 
-- Toma una pose 6-DoF y produce trayectoria de agarre multimodal en < 100 ms
+- Toma una pose 6-DoF y produce trayectoria de agarre muestreada en < 100 ms
 - Entiende instrucciones en lenguaje natural sobre color, forma, tamaño,
   cantidad, orden secuencial, posición espacial relativa
 - Procesa imágenes visuales reales (CLIP-image) — no requiere atributos

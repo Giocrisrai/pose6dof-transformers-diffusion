@@ -9,7 +9,7 @@ Modelos:
 Metricas:
 - MSE final reportado
 - Calidad de trayectoria muestreada (jerk, suavidad)
-- Diversidad multimodal (dispersion endpoint)
+- Diversidad de trayectorias (dispersion endpoint)
 - Latencia DDIM sampling
 - Coherencia con pose objetivo (distancia endpoint - target)
 
@@ -223,7 +223,7 @@ def main():
         axes[2].set_xticks(range(len(names)))
         axes[2].set_xticklabels(labels, fontsize=9, rotation=15, ha='right')
         axes[2].set_ylabel('Distancia endpoint promedio (cm)')
-        axes[2].set_title('Diversidad multimodal')
+        axes[2].set_title('Dispersion de muestras')
         axes[2].grid(True, alpha=0.3, axis='y')
 
         plt.suptitle('Comparativa de modelos Diffusion Policy (n=50 muestras, bootstrap CI 95%)',

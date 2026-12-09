@@ -64,12 +64,12 @@ EXPERIMENTS = {
     },
     "diversity": {
         "script": "experiments/exp8_diffusion_diversity.py",
-        "desc": "Diversidad multimodal Diffusion (K-means + silhouette)",
+        "desc": "Diversidad de trayectorias Diffusion (K-means + silhouette)",
         "needs_gpu": False, "needs_coppelia": False, "duration_s": 180,
     },
     "viz3d": {
         "script": "experiments/exp9_3d_trajectories_viz.py",
-        "desc": "Visualización 3D de trayectorias multimodales",
+        "desc": "Visualización 3D de trayectorias muestreadas",
         "needs_gpu": False, "needs_coppelia": False, "duration_s": 60,
     },
     "profiling": {
