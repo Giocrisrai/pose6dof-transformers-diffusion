@@ -81,7 +81,7 @@
   .s-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 20px; }
   .s-num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
   h2 { font-size: 20px; letter-spacing: -.01em; margin: 0; font-weight: 680; }
-  .s-head .tag { margin-left: auto; font-family: var(--mono); font-size: 11.5px; padding: 4px 9px; border-radius: 6px;
+  .s-head .tag { margin-left: auto; white-space: nowrap; font-family: var(--mono); font-size: 11.5px; padding: 4px 9px; border-radius: 6px;
     background: var(--good-wash); color: var(--good); font-weight: 600; }
 
   .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
@@ -117,11 +117,11 @@
   .val-lab { fill: var(--ink); font-weight: 700; }
 
   /* metric rows */
-  .mrow { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0;
+  .mrow { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0;
     border-bottom: 1px dashed var(--line); font-size: 14px; }
   .mrow:last-child { border-bottom: 0; }
   .mrow .m-k { color: var(--ink-soft); }
-  .mrow .m-v { font-family: var(--mono); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .mrow .m-v { white-space: nowrap; text-align: right; font-family: var(--mono); font-weight: 650; font-variant-numeric: tabular-nums; }
   .pos { color: var(--good); }
 
   /* pieces table */
@@ -131,13 +131,17 @@
   .ptable th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
   .ptable td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .ptable td:first-child { font-family: var(--sans); font-weight: 600; }
-  .pill { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px; }
+  .pill { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+    display: inline-block; white-space: nowrap; }
+  .ptable td:not(:first-child) { white-space: nowrap; } /* cifra y unidad no se separan */
+  .ptable .th-s { display: none; text-decoration: none; }
   .pill.g { background: var(--good-wash); color: var(--good); }
   .pill.a { background: var(--warn-wash); color: var(--warn); }
 
   /* guarantees */
   .guard { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .g { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 10px; padding: 14px 16px; }
+  /* .guard > .g: la clase .g también la usa .pill.g (verde); sin el ámbito, la píldora heredaba borde y relleno */
+  .guard > .g { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--good); border-radius: 10px; padding: 14px 16px; }
   .g .g-t { font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .g .g-v { font-size: 17px; font-weight: 680; margin-top: 3px; }
   .g .g-v .mono { font-family: var(--mono); color: var(--good); }
@@ -156,6 +160,28 @@
     h1 { font-size: 26px; }
     .kpi .k-val { font-size: 24px; }
     .ptable th, .ptable td { padding: 9px 6px; }
+    /* móvil: tarjetas con menos relleno, para que gráficos y tabla ganen ancho */
+    .card { padding: 16px 16px; }
+    /* tabla de piezas: cabeceras abreviadas y celdas compactas, cabe sin scroll lateral */
+    .ptable { font-size: 13px; }
+    .ptable th { letter-spacing: .03em; }
+    .ptable th, .ptable td { padding: 9px 4px; }
+    .ptable th:first-child, .ptable td:first-child { padding-left: 0; }
+    .ptable th:last-child, .ptable td:last-child { padding-right: 0; }
+    .ptable .th-l { display: none; }
+    .ptable .th-s { display: inline; }
+    /* cabecera de sección: la etiqueta baja de línea entera en vez de partirse */
+    .s-head { flex-wrap: wrap; row-gap: 8px; }
+    .s-head h2 { flex: 1 1 200px; } /* el título sigue junto a su número; la etiqueta baja si no cabe */
+    /* texto de gráficos: los SVG se encogen ~0,6×; se agranda para leer >= 9 px a 375 px */
+    .chart text { font-size: 13.5px; }
+    .chart-t .bar-lab { transform: translateY(-16px); } /* etiqueta sobre la barra: no la pisa */
+    /* ciclo E2E (viewBox de 900): letra mayor; etiquetas y márgenes sobre la barra, a la izquierda del umbral */
+    .chart-w { overflow: visible; }
+    .chart-w text { font-size: 24px; }
+    .chart-w .bar-lab { font-size: 22px; transform: translateX(-6px); }
+    .chart-w .mrg { font-size: 20px; text-anchor: end; transform: translate(105px, -20px); }
+    .chart-w .thr { text-anchor: end; }
   }
 
   /* ---- movimiento: los datos se ven siempre; con JS y sin «reducir movimiento», cada gráfico se
@@ -268,7 +294,7 @@
     <div class="cols">
       <div class="card">
         <h3>Time to sample one trajectory</h3>
-        <svg class="chart" viewBox="0 0 460 130" role="img" aria-label="Median sampling time: DDIM-25 79 ms, distilled 3.9 ms, threshold 50 ms">
+        <svg class="chart chart-t" viewBox="0 0 460 130" role="img" aria-label="Median sampling time: DDIM-25 79 ms, distilled 3.9 ms, threshold 50 ms">
           <line x1="235.0" y1="14" x2="235.0" y2="106" stroke="var(--crit)" stroke-dasharray="4 4"/><text x="235.0" y="122" text-anchor="middle" font-size="10.5" fill="var(--crit)">50 ms</text>
           <text x="4" y="44" font-size="10" class="bar-lab">DDIM-25</text><rect class="mv-tiempo" style="--ms:945ms;fill:var(--line-strong)" x="110" y="31" width="196.8" height="18" rx="2"/><text x="314.8" y="44" font-size="11" class="val-lab">78.7 ms</text>
           <text x="4" y="88" font-size="10" class="bar-lab">Distilled, 1 step</text><rect class="mv-tiempo" style="--ms:47ms;fill:var(--good)" x="110" y="75" width="9.8" height="18" rx="2"/><text x="127.8" y="88" font-size="11" class="val-lab">3.9 ms</text>
@@ -294,19 +320,19 @@
       MacBook Pro M1 — no NVIDIA GPU. Live measurement, n=30, in CoppeliaSim.</p>
     <div class="card">
       <h3>E2E cycle p95 against the 10 s threshold</h3>
-      <svg class="chart" viewBox="0 0 900 128" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cycle p95 vs the 10 s threshold">
+      <svg class="chart chart-w" viewBox="0 0 900 128" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cycle p95 vs the 10 s threshold">
         <line x1="90" y1="18" x2="810" y2="18" stroke="var(--grid)"/>
         <line x1="810" y1="12" x2="810" y2="112" stroke="var(--crit)" stroke-dasharray="4 4"/>
-        <text x="810" y="126" text-anchor="middle" font-size="11" fill="var(--crit)">10 s (threshold)</text>
+        <text class="thr" x="810" y="126" text-anchor="middle" font-size="11" fill="var(--crit)">10 s (threshold)</text>
         <text x="90" y="126" text-anchor="middle" font-size="11">0 s</text>
         <text x="10" y="42" font-size="12" class="bar-lab">YCB-V</text>
         <rect class="mv-barra" x="90" y="30" width="453" height="20" rx="3" fill="var(--good)"/>
         <text x="553" y="45" font-size="12" class="val-lab">6.29 s</text>
-        <text x="700" y="45" font-size="11" fill="var(--good)">margin 3.71 s</text>
+        <text class="mrg" x="700" y="45" font-size="11" fill="var(--good)">margin 3.71 s</text>
         <text x="10" y="86" font-size="12" class="bar-lab">T-LESS</text>
         <rect class="mv-barra" x="90" y="74" width="481" height="20" rx="3" fill="var(--good)"/>
         <text x="581" y="89" font-size="12" class="val-lab">6.68 s</text>
-        <text x="700" y="89" font-size="11" fill="var(--good)">margin 3.32 s</text>
+        <text class="mrg" x="700" y="89" font-size="11" fill="var(--good)">margin 3.32 s</text>
       </svg>
       <p class="cap">Breakdown: FoundationPose ~4.2 s + Diffusion (DDIM-25) + control + simulation. CoppeliaSim step 18.1 ms.</p>
     </div>
@@ -349,7 +375,7 @@
         <h3>6-DoF pose per part (from real depth)</h3>
         <div class="tbl-scroll">
         <table class="ptable">
-          <thead><tr><th>Part</th><th>Translation</th><th>Rotation</th><th>Grasp</th></tr></thead>
+          <thead><tr><th>Part</th><th><span class="th-l">Translation</span><abbr class="th-s" title="Translation">Transl.</abbr></th><th><span class="th-l">Rotation</span><abbr class="th-s" title="Rotation">Rot.</abbr></th><th>Grasp</th></tr></thead>
           <tbody>
             <tr><td>L-bracket</td><td>4.1 mm</td><td>1.3°</td><td><span class="pill g">4.9 cm</span></td></tr>
             <tr><td>Stepped block</td><td>1.0 mm</td><td>1.6°</td><td><span class="pill g">4.7 cm</span></td></tr>
@@ -361,7 +387,7 @@
       </div>
       <div class="card">
         <h3>Pose refiner on Apple MPS</h3>
-        <svg class="chart" viewBox="0 0 440 118" role="img" aria-label="Gradient-based pose recovery on MPS">
+        <svg class="chart chart-t" viewBox="0 0 440 118" role="img" aria-label="Gradient-based pose recovery on MPS">
           <text x="8" y="40" font-size="11" class="bar-lab">Init</text>
           <rect x="70" y="28" width="330" height="16" rx="3" fill="var(--line-strong)"/>
           <text x="404" y="41" font-size="11" class="val-lab" text-anchor="end">27.9 mm</text>
