@@ -586,7 +586,7 @@ elif section == "🔬 Exploraciones post-TFM":
 
     st.markdown("---")
     st.success(
-        "**Resumen completo**: 173 tests pasando · 10 modelos Diffusion · "
+        "**Resumen completo**: 10 modelos Diffusion · "
         "**bop-bootstrap-ci 0.1.0 publicado en PyPI** · 4 hallazgos metodológicos · "
         "13 documentos de cierre · 22 simulaciones visuales 3D. "
         "Etapas físicas post-TFM detalladas en "
@@ -1304,7 +1304,7 @@ elif section == "📚 Recursos":
     ```
 
     ### Reproducibilidad
-    - 173 tests pasando (`pytest tests/ packages/bop_bootstrap_ci/tests/`)
+    - Tests verificados en CI (`pytest tests/ packages/bop_bootstrap_ci/tests/`)
     - 12 experimentos commiteados con resultados
     - RUN_CARD trazable hasta commit
     - Bootstrap CI 95% B=1000, semilla 42

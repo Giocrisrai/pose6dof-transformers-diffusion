@@ -48,7 +48,7 @@ def fig01_pipeline_architecture():
     ax.text(
         11,
         10.0,
-        "Camara RGB-D  →  Pose 6-DoF  →  Trayectoria multimodal  →  Control PBVS  →  Brazo robotico",
+        "Camara RGB-D  →  Pose 6-DoF  →  Trayectoria por difusión  →  Control PBVS  →  Brazo robotico",
         ha="center",
         fontsize=15,
         style="italic",
@@ -212,7 +212,7 @@ def fig01_pipeline_architecture():
     ax.text(
         3.05,
         8.65,
-        "Cycle p95 < 7 s   ·   255 tests passing",
+        "Cycle p95 < 7 s   ·   tests y consistencia en CI",
         ha="center",
         fontsize=11,
         color=COLORS["ink_soft"],
@@ -299,7 +299,7 @@ def fig02_exploraciones_dashboard():
     ax.text(
         10,
         14.5,
-        "Todas mergeadas a main · 255 tests passing · paquete PyPI publicado oficialmente",
+        "Todas mergeadas a main · verificadas en CI · paquete PyPI publicado oficialmente",
         ha="center",
         fontsize=15,
         style="italic",
@@ -421,7 +421,7 @@ def fig02_exploraciones_dashboard():
     ax.text(
         10,
         1.4,
-        "Total acumulado: 13/13 exitos · 255 tests · 10 modelos Diffusion · 30+ renders 3D",
+        "Total acumulado: 13/13 exitos · 10 modelos Diffusion · 30+ renders 3D",
         ha="center",
         fontsize=15,
         fontweight="bold",
