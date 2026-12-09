@@ -4,10 +4,11 @@
 
 🌐 [English](README.md) · **Español**
 
-[![Dashboard de resultados: precisión de pose, planificación por difusión, tiempos de ciclo y demo en simulación](docs/media/dashboard.gif)](https://giocrisrai.github.io/pose6dof-transformers-diffusion/)
+**Un robot solo puede sacar una pieza de un contenedor desordenado si sabe exactamente dónde está y
+cómo está girada.** Este TFM estima esa pose 6-DoF con un Transformer (FoundationPose), planifica el
+agarre con un modelo de difusión (Diffusion Policy) y ejecuta el ciclo completo de pick de punta a punta en simulación.
 
-
-[![Tests](https://github.com/Giocrisrai/pose6dof-transformers-diffusion/actions/workflows/ci.yml/badge.svg)](https://github.com/Giocrisrai/pose6dof-transformers-diffusion/actions/workflows/ci.yml)
+[![CI](https://github.com/Giocrisrai/pose6dof-transformers-diffusion/actions/workflows/ci.yml/badge.svg)](https://github.com/Giocrisrai/pose6dof-transformers-diffusion/actions/workflows/ci.yml)
 [![Dashboard en vivo](https://img.shields.io/badge/dashboard-en%20vivo-0098cd?logo=githubpages&logoColor=white)](https://giocrisrai.github.io/pose6dof-transformers-diffusion/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24719056.svg)](https://doi.org/10.5281/zenodo.24719056)
@@ -18,6 +19,17 @@
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/bop-bootstrap-ci?label=installs)](https://pypistats.org/packages/bop-bootstrap-ci)
 [![VLA-lite](https://img.shields.io/badge/VLA--lite-color%2Bshape%20%2099.9%25-orange)](docs/EXTRAPOLACION_INDUSTRIAL.md)
+
+| | Resultado clave |
+|---|---|
+| **Precisión de pose** (FoundationPose) | AUC ADD-S **0.908** en YCB-V · **0.957** en T-LESS; el Mean AR publicado supera a GDR-Net++ por 3.0 / 3.6 pp |
+| **Ciclo de pick completo** (simulación) | p95 **6.29 s** en YCB-V · **6.68 s** en T-LESS, bajo el umbral industrial de 10 s |
+| **Planificación del agarre** (Diffusion Policy) | score 0.96 · muestreo 118 ms en la memoria (parcial), **3.9 ms** de mediana tras destilar a un paso |
+
+**[Abrir el dashboard de resultados en vivo →](https://giocrisrai.github.io/pose6dof-transformers-diffusion/dashboard_ejecutivo.html)** ·
+[Correr los tests](#quick-start) · [Citar (DOI)](https://doi.org/10.5281/zenodo.24719056)
+
+[![Dashboard de resultados: precisión de pose, planificación por difusión, tiempos de ciclo y demo en simulación](docs/media/dashboard.gif)](https://giocrisrai.github.io/pose6dof-transformers-diffusion/)
 
 ## Autores
 
@@ -310,7 +322,7 @@ uv sync
 pip install -e ".[dev,colab]"
 
 # Tests
-pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 343 passing (sin GPU ni simulador)
+uv run pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 343 passing (sin GPU ni simulador)
 
 # Descargar datasets BOP (requiere ~30 GB)
 bash scripts/download_datasets.sh
