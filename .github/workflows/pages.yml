@@ -35,7 +35,7 @@ jobs:
           cp docs/dashboard_executive.html docs/dashboard_ejecutivo.html _site/
           cp -r docs/assets _site/assets
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -47,4 +47,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
