@@ -244,4 +244,21 @@ checkpoints de predicciones sí están versionados en el repositorio:
 
 ---
 
+## Datasets y checkpoints en Hugging Face
+
+Los datasets no se commitean. Se descargan desde Hugging Face en una revisión fija y
+cada archivo se comprueba con SHA-256:
+
+| Qué | Tamaño | Fuente y licencia | Cómo |
+|-----|-------:|-------------------|------|
+| T-LESS (test Primesense) | 8.4 GB | [`bop-benchmark/tless`](https://huggingface.co/datasets/bop-benchmark/tless) · CC BY 4.0 | `bash scripts/download_datasets.sh tless` |
+| YCB-Video (test) | 15.5 GB | [`bop-benchmark/ycbv`](https://huggingface.co/datasets/bop-benchmark/ycbv) · MIT | `bash scripts/download_datasets.sh ycbv` |
+| Sim-Pick v1 a v9 (CoppeliaSim) | 10.3 GB | [`giocrisrai/pose6dof-sim-pick`](https://huggingface.co/datasets/giocrisrai/pose6dof-sim-pick) · CC BY 4.0 | `bash scripts/download_sim_datasets.sh [sim_pick_v3 ...]` |
+
+Los checkpoints de todas las iteraciones (Iter 1 a 9 y solo pose) están en
+[`giocrisrai/pose6dof-diffusion-policy`](https://huggingface.co/giocrisrai/pose6dof-diffusion-policy).
+Los scripts de `experiments/` los buscan en `data/models/`, sin subcarpetas.
+
+---
+
 *Última actualización: 2026-04-21. Mantenido como parte del repositorio.*

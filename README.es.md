@@ -17,6 +17,8 @@ agarre con un modelo de difusión (Diffusion Policy) y ejecuta el ciclo completo
 [![Bootstrap CI](https://img.shields.io/badge/bootstrap-CI%2095%25-purple)](experiments/results/local_metrics_with_bootstrap.json)
 [![Exploraciones post-TFM](https://img.shields.io/badge/exploraciones-13%2F13%20%E2%9C%85-success)](docs/PLAN_EXPLORACIONES_POST_TFM.md)
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
+[![Hugging Face model](https://img.shields.io/badge/%F0%9F%A4%97%20model-diffusion--policy-ffcc4d)](https://huggingface.co/giocrisrai/pose6dof-diffusion-policy)
+[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-sim--pick-ffcc4d)](https://huggingface.co/datasets/giocrisrai/pose6dof-sim-pick)
 [![PyPI downloads](https://img.shields.io/pypi/dm/bop-bootstrap-ci?label=installs)](https://pypistats.org/packages/bop-bootstrap-ci)
 [![VLA-lite](https://img.shields.io/badge/VLA--lite-color%2Bshape%20%2099.9%25-orange)](docs/EXTRAPOLACION_INDUSTRIAL.md)
 

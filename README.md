@@ -17,6 +17,8 @@ grasp with a diffusion model (Diffusion Policy), and runs the whole pick cycle e
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![Tests](https://img.shields.io/badge/tests-343%20passing-brightgreen)](tests/)
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
+[![Hugging Face model](https://img.shields.io/badge/%F0%9F%A4%97%20model-diffusion--policy-ffcc4d)](https://huggingface.co/giocrisrai/pose6dof-diffusion-policy)
+[![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-sim--pick-ffcc4d)](https://huggingface.co/datasets/giocrisrai/pose6dof-sim-pick)
 
 | | Key result |
 |---|---|
