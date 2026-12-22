@@ -11,7 +11,7 @@ Endpoints:
 - GET  /docs               - OpenAPI Swagger UI (automático)
 
 Uso:
-    .venv/bin/uvicorn scripts.api_server:app --host 0.0.0.0 --port 8000
+    .venv/bin/uvicorn scripts.api_server:app --port 8000
     # Probar:
     curl http://localhost:8000/docs
     curl -X POST http://localhost:8000/plan-grasp \
@@ -512,4 +512,5 @@ def get_metrics():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("scripts.api_server:app", host="0.0.0.0", port=8000, reload=False)
+    # Solo local: la API no tiene autenticación. El contenedor fija su propio host.
+    uvicorn.run("scripts.api_server:app", host="127.0.0.1", port=8000, reload=False)
