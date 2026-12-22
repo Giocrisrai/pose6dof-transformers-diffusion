@@ -118,6 +118,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.uv]
+# pyarrow 26 (vía streamlit) exige NumPy 2; el bloqueo usa NumPy 1.26.
+constraint-dependencies = ["pyarrow<26"]
 # El bloqueo (uv.lock) se resuelve solo para 3.11.5+: varias correcciones de seguridad
 # (Pillow 13, filelock, soupsieve...) ya no se publican para 3.10. El paquete sigue
 # aceptando 3.10 (ROS 2 Humble) instalado con pip.
