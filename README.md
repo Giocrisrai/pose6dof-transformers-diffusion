@@ -15,7 +15,7 @@ grasp with a diffusion model (Diffusion Policy), and runs the whole pick cycle e
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24719056.svg)](https://doi.org/10.5281/zenodo.24719056)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
-[![Tests](https://img.shields.io/badge/tests-343%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-346%20passing-brightgreen)](tests/)
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
 [![Hugging Face model](https://img.shields.io/badge/%F0%9F%A4%97%20model-diffusion--policy-ffcc4d)](https://huggingface.co/giocrisrai/pose6dof-diffusion-policy)
 [![Hugging Face dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-sim--pick-ffcc4d)](https://huggingface.co/datasets/giocrisrai/pose6dof-sim-pick)
@@ -26,6 +26,7 @@ grasp with a diffusion model (Diffusion Policy), and runs the whole pick cycle e
 | **Full pick cycle** (simulation) | p95 **6.29 s** on YCB-V · **6.68 s** on T-LESS, under the 10 s industrial threshold |
 | **Grasp planning** (Diffusion Policy) | score 0.96 · sampling 118 ms in the thesis (partial), **3.9 ms** median after one-step distillation |
 
+**[Watch the explainer video (1:51)](https://giocrisrai.github.io/pose6dof-transformers-diffusion/assets/explainer.mp4)** ·
 **[Open the live results dashboard →](https://giocrisrai.github.io/pose6dof-transformers-diffusion/)** ·
 [Run the tests](#try-it) · [Cite (DOI)](https://doi.org/10.5281/zenodo.24719056)
 
@@ -93,7 +94,7 @@ cd pose6dof-transformers-diffusion
 
 uv sync --all-extras              # or: pip install -e ".[dev,colab]"
 
-uv run pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 343 passing (no GPU, no simulator)
+uv run pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 346 passing (no GPU, no simulator)
 ```
 
 The test suite needs neither a GPU nor the simulator. Tests marked `integration`
@@ -111,6 +112,20 @@ docker compose -f docker/docker-compose.yml up api      # CPU image, no GPU, no 
 Without Docker: `uv run uvicorn --app-dir scripts api_server:app --port 8000`.
 The image in `docker/api.Dockerfile` deploys to any container host; see
 [`docker/README-API.md`](docker/README-API.md).
+
+### The explainer video
+
+The arm in the [video](https://giocrisrai.github.io/pose6dof-transformers-diffusion/assets/explainer.mp4)
+moves exactly as CoppeliaSim simulated it: `video/recordings/` holds the pose of every body at
+every step, and a browser draws it in 3D at 2560×1440. You can redraw it without the simulator:
+
+```bash
+python video/montar.py explainer.mp4     # then open http://127.0.0.1:8440/ (needs ffmpeg)
+```
+
+To record new picks, start `coppeliaSim -h` and run `python video/record_simulation.py OUTPUT`.
+The recording uses the true part pose and scripted waypoints, and the part is attached to the
+gripper rather than held by friction.
 
 ### Other entry points
 

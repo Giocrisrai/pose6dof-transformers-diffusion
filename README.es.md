@@ -13,7 +13,7 @@ agarre con un modelo de difusión (Diffusion Policy) y ejecuta el ciclo completo
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24719056.svg)](https://doi.org/10.5281/zenodo.24719056)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-343%20passing-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-346%20passing-brightgreen)](tests/)
 [![Bootstrap CI](https://img.shields.io/badge/bootstrap-CI%2095%25-purple)](experiments/results/local_metrics_with_bootstrap.json)
 [![Exploraciones post-TFM](https://img.shields.io/badge/exploraciones-13%2F13%20%E2%9C%85-success)](docs/PLAN_EXPLORACIONES_POST_TFM.md)
 [![PyPI version](https://img.shields.io/pypi/v/bop-bootstrap-ci?label=PyPI%20bop-bootstrap-ci&color=blue)](https://pypi.org/project/bop-bootstrap-ci/)
@@ -28,6 +28,7 @@ agarre con un modelo de difusión (Diffusion Policy) y ejecuta el ciclo completo
 | **Ciclo de pick completo** (simulación) | p95 **6.29 s** en YCB-V · **6.68 s** en T-LESS, bajo el umbral industrial de 10 s |
 | **Planificación del agarre** (Diffusion Policy) | score 0.96 · muestreo 118 ms en la memoria (parcial), **3.9 ms** de mediana tras destilar a un paso |
 
+**[Ver el video explicativo, en inglés (1:51)](https://giocrisrai.github.io/pose6dof-transformers-diffusion/assets/explainer.mp4)** ·
 **[Abrir el dashboard de resultados en vivo →](https://giocrisrai.github.io/pose6dof-transformers-diffusion/dashboard_ejecutivo.html)** ·
 [Correr los tests](#quick-start) · [Citar (DOI)](https://doi.org/10.5281/zenodo.24719056)
 
@@ -324,7 +325,7 @@ uv sync
 pip install -e ".[dev,colab]"
 
 # Tests
-uv run pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 343 passing (sin GPU ni simulador)
+uv run pytest tests/ packages/bop_bootstrap_ci/tests/ -q  # 346 passing (sin GPU ni simulador)
 
 # Descargar datasets BOP (requiere ~30 GB)
 bash scripts/download_datasets.sh

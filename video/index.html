@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Thesis video renderer</title>
+<style>
+  body { margin: 0; background: #0a0e16; color: #ccc; font: 14px system-ui; }
+  #out { width: 1280px; height: 720px; display: block; }
+</style>
+<canvas id="out" width="2560" height="1440"></canvas>
+<p id="status">loading</p>
+<script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+  } }
+</script>
+<script type="module" src="./render.js"></script>

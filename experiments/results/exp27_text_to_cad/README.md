@@ -113,8 +113,15 @@ gobierna la **alcanzabilidad del UR5e** (base en el origen), no el objeto genera
 | Sobre la base del robot (0, 0) | 16 cm | no |
 | **Zona diestra del UR5e (−0.05, −0.22)** | **4.9 cm** | **sí ✅** |
 
-Es decir: el centro del bin cae en una zona casi singular del brazo; colocando el
-objeto en el *workspace* diestro, el grasp es plausible. Vídeos:
+> **Corrección (23 de diciembre de 2026).** Aquí se decía que el centro del bin cae en
+> una zona casi singular del brazo. No es así: esta tabla se midió con la escena que se
+> había reguardado el 29 de junio con el brazo en otra postura
+> ([exploración 15](../../../docs/exploraciones/15_deposit_and_scene.md)). Con la escena
+> restaurada, la misma escuadra **en el bin (0.46, −0.1) queda a 3.8 cm** y el cubo a
+> 0.8 cm, mientras que en (−0.05, −0.22) queda a 29 cm. Grabaciones en
+> [`video/recordings/`](../../../video/recordings).
+
+Con la escena de entonces, el grasp era plausible en (−0.05, −0.22). Vídeos:
 `figs/cine_pick_hud.mp4` (showcase con HUD) y `figs/e2e_A_pick.mp4` (grasp plausible).
 
 **Único componente no ejecutado localmente:** la red FoundationPose (GPU/Colab).
