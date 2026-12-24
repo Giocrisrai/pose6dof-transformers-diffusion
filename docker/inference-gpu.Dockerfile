@@ -45,6 +45,8 @@ RUN ln -sf /usr/bin/python3.10 /usr/bin/python && \
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # --- Instalar torch 2.1.2 + cu121 FIRST (pytorch3d/nvdiffrast lo necesitan) ---
+# Atado a FoundationPose + CUDA 12.1. torch < 2.6 puede ejecutar código al cargar un
+# archivo de pesos (CVE-2025-32434): usar aquí solo pesos de origen conocido.
 RUN uv pip install --system --no-cache \
     torch==2.1.2 torchvision==0.16.2 \
     --index-url https://download.pytorch.org/whl/cu121
@@ -59,8 +61,8 @@ COPY requirements.txt ./
 # y queremos mantener la imagen ligera (código se monta por volumen)
 RUN uv pip install --system --no-cache -r requirements.txt && \
     uv pip install --system --no-cache \
-    accelerate>=0.25 transformers>=4.36 kornia>=0.7 einops>=0.7 \
-    ruamel.yaml>=0.18 transformations ninja pybind11 gdown scikit-learn
+    "accelerate>=0.25" "transformers>=4.36" "kornia>=0.7" "einops>=0.7" \
+    "ruamel.yaml>=0.18" transformations ninja pybind11 gdown scikit-learn
 
 # --- pytorch3d (compile from source, pinned) ------------------
 RUN uv pip install --system --no-cache --no-build-isolation \

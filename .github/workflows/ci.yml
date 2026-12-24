@@ -79,6 +79,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Los puertos se publican solo en este equipo (127.0.0.1)
+        run: |
+          for f in docker/docker-compose.yml; do
+            docker compose -f "$f" --profile '*' config --format json |
+              jq -e '[.services[].ports[]? | select(.host_ip != "127.0.0.1")] == []' > /dev/null ||
+              { echo "::error::$f abre un puerto a toda la red"; exit 1; }
+          done
+
       - name: Set up Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
 
@@ -88,6 +96,22 @@ jobs:
           context: .
           file: docker/api.Dockerfile
           push: false
+          load: true
           tags: tfm-pose6dof-api:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: La imagen planifica un agarre con el modelo real, sin ser root
+        run: |
+          docker run -d --name api -p 127.0.0.1:8000:8000 \
+            -v "$PWD/data/models:/app/data/models:ro" tfm-pose6dof-api:ci
+          test "$(docker exec api id -u)" = 1000
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/health
+          curl -fsS http://127.0.0.1:8000/ | grep -qi '<html'
+          curl -fsS -H 'Content-Type: application/json' \
+            -d '{"object_position": [-0.05, -0.22, 0.05], "model": "ultra_fast"}' \
+            http://127.0.0.1:8000/plan-grasp | jq -e '.horizon == 16 and .action_dim == 7'
+
+      - name: Registro del contenedor
+        if: failure()
+        run: docker logs api

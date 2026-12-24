@@ -5,7 +5,7 @@
 # Build:
 #   docker build -f docker/api.Dockerfile -t tfm-pose6dof-api:latest .
 # Run (dashboard en / y API en /docs, puerto 8000):
-#   docker run --rm -p 8000:8000 \
+#   docker run --rm -p 127.0.0.1:8000:8000 \
 #       -v $(pwd)/data/models:/app/data/models:ro \
 #       -v $(pwd)/experiments:/app/experiments:ro \
 #       tfm-pose6dof-api:latest
@@ -30,9 +30,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # ─── Python deps (capa cacheable) ────────────────────────────
-# Instalamos torch CPU para reducir tamaño (~200MB vs ~2GB CUDA)
+# Instalamos torch CPU para reducir tamaño (~200MB vs ~2GB CUDA).
+# Misma versión que uv.lock. No bajar de 2.6.0: antes, `torch.load(weights_only=True)`
+# permitía ejecutar código desde un archivo de pesos (CVE-2025-32434).
 RUN pip install --no-cache-dir \
-        torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+        torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 
 # Resto de deps (FastAPI + pipeline). Sin Gradio: la API sirve el dashboard en /.
 RUN pip install --no-cache-dir \
@@ -55,6 +57,10 @@ COPY docs/assets/ /app/docs/assets/
 
 # Los pesos y checkpoints se montan por volumen (no se incluyen en la imagen)
 RUN mkdir -p /app/data/models /app/experiments/results /app/experiments/checkpoints
+
+# Sin privilegios: si alguien compromete la API, no es root dentro del contenedor.
+RUN useradd --create-home --uid 1000 app
+USER app
 
 # ─── Healthcheck ─────────────────────────────────────────────
 # Respeta $PORT (Render/Fly asignan uno propio). La forma shell del CMD

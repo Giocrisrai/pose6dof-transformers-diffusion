@@ -23,7 +23,7 @@ docker build -f docker/api.Dockerfile -t tfm-pose6dof-api:latest .
 
 ```bash
 docker run --rm \
-    -p 8000:8000 \
+    -p 127.0.0.1:8000:8000 \
     -v $(pwd)/data/models:/app/data/models:ro \
     -v $(pwd)/experiments/checkpoints:/app/experiments/checkpoints:ro \
     -v $(pwd)/experiments/results:/app/experiments/results:ro \
